@@ -5,10 +5,12 @@ import Projects from "@/components/projects"
 import Skills from "@/components/skills"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
+import ScrollReveal from "@/components/scroll-reveal"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <main id="main-content" className="min-h-screen bg-background">
+      <ScrollReveal />
       <Navigation />
       <Hero />
       <About />

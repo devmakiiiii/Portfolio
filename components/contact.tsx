@@ -2,7 +2,7 @@
 
 import type React from "react"
 import { useState } from "react"
-import { Mail, Linkedin, Github, Send } from "lucide-react"
+import { Mail, Linkedin, Github, Send, CheckCircle2 } from "lucide-react"
 import { sendEmail } from "@/app/actions/send-email"
 
 export default function Contact() {
@@ -18,6 +18,8 @@ export default function Contact() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
+    if (submitted) setSubmitted(false)
+    if (error) setError("")
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -35,9 +37,6 @@ export default function Contact() {
 
       setSubmitted(true)
       setFormData({ name: "", email: "", message: "" })
-      setTimeout(() => {
-        setSubmitted(false)
-      }, 3000)
     } catch (err) {
       setError("Failed to send message. Please try again.")
       console.error("Email send error:", err)
@@ -47,7 +46,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8" data-reveal>
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-16">
           <p className="text-sm font-mono text-accent mb-2">Get In Touch</p>
@@ -108,8 +107,24 @@ export default function Contact() {
                 ></textarea>
               </div>
 
+              {submitted && (
+                <div
+                  role="status"
+                  className="flex items-start gap-2 text-sm text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3"
+                >
+                  <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
+                  <span>
+                    Thanks! Your message has been sent — I&apos;ll get back to you as soon as I
+                    can.
+                  </span>
+                </div>
+              )}
+
               {error && (
-                <div className="text-red-500 text-sm mt-2">
+                <div
+                  role="alert"
+                  className="text-sm text-destructive bg-destructive/10 border border-destructive/30 rounded-lg p-3"
+                >
                   {error}
                 </div>
               )}

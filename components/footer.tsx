@@ -45,30 +45,46 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Resources</h4>
+            <h4 className="font-semibold mb-4">Featured Projects</h4>
             <ul className="space-y-2">
               <li>
                 <a
-                  href="#"
+                  href="https://lingkod-bayan.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
                 >
-                  Resume <ExternalLink size={14} />
+                  LingkodBayan <ExternalLink size={14} />
                 </a>
               </li>
               <li>
                 <a
-                  href="#"
+                  href="https://dripfitco.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
                 >
-                  Blog <ExternalLink size={14} />
+                  Drip Fit Co. <ExternalLink size={14} />
                 </a>
               </li>
               <li>
                 <a
-                  href="#"
+                  href="https://sere-note.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
                 >
-                  Dribbble <ExternalLink size={14} />
+                  Serenote <ExternalLink size={14} />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://portfolio-palomares.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+                >
+                  This Portfolio <ExternalLink size={14} />
                 </a>
               </li>
             </ul>
@@ -110,12 +126,14 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <p>&copy; {currentYear} Marc Angelo Palomares. All rights reserved.</p>
             <div className="flex gap-6">
-              <Link href="#" className="hover:text-foreground transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="#" className="hover:text-foreground transition-colors">
-                Terms of Service
-              </Link>
+              <a
+                href="https://github.com/DevMakiii/Portfolio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-foreground transition-colors"
+              >
+                Source Code
+              </a>
             </div>
           </div>
         </div>

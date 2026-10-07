@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { ExternalLink, Github } from "lucide-react"
 
 const projects = [
@@ -15,7 +16,8 @@ const projects = [
   {
     id: 2,
     title: "Drip Fit Co.",
-    description: "The system supports inventory operations like stock in/out transactions, item CRUD operations, category management, and provides visual analytics for inventory health and trends.",
+    description:
+      "An inventory management system with stock in/out transactions, item and category CRUD operations, and visual analytics for inventory health and trends.",
     tags: ["Nuxt.js", "Vue.js", "Prisma", "Tailwind CSS", "PostgreSQL", "TypeScript", "Node.js"],
     image: "/dripfitco.png",
     liveUrl: "https://dripfitco.vercel.app/",
@@ -24,7 +26,8 @@ const projects = [
   {
     id: 3,
     title: "Serenote",
-    description: "Serenote is a Next.js mood tracking app where users log daily moods with emojis and notes, view history and calendar visualizations, track streaks, get AI-powered insights and affirmations, and export data. Features include authentication, profiles, achievements, reminders, and analytics, built with Supabase, Tailwind CSS, and Radix UI.",
+    description:
+      "A Next.js mood-tracking app where users log daily moods with emojis and notes, view history and calendar visualizations, track streaks, and get AI-powered insights and affirmations — with authentication, profiles, achievements, reminders, and analytics powered by Supabase.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SupaBase", "PostgreSQL", "AI SDK Google"],
     image: "/serenote.png",
     liveUrl: "https://sere-note.vercel.app",
@@ -49,11 +52,21 @@ const projects = [
     liveUrl: "#",
     githubUrl: "https://github.com/DevMakiii/LinkGuard",
   },
+  {
+    id: 6,
+    title: "LingkodBayan",
+    description:
+      "A Next.js civic services portal for Barangay Barretto, letting residents submit service requests, file complaints, track submissions, and read announcements, with an admin dashboard for managing residents, requests, and reports.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "shadcn/ui"],
+    image: "/lingkodbayan.png",
+    liveUrl: "https://lingkod-bayan.vercel.app",
+    githubUrl: "https://github.com/devmakiiiii/LingkodBayan",
+  },
 ]
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8" data-reveal>
       <div className="max-w-6xl mx-auto">
         <div className="mb-16">
           <p className="text-sm font-mono text-accent mb-2">Featured Work</p>
@@ -70,10 +83,12 @@ export default function Projects() {
               className="group bg-card border border-border rounded-lg overflow-hidden hover:border-accent transition-all duration-300 hover:shadow-lg hover:shadow-accent/10"
             >
               <div className="relative h-48 overflow-hidden bg-muted">
-                <img
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                <Image
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
 
@@ -90,18 +105,24 @@ export default function Projects() {
                 </div>
 
                 <div className="flex gap-3 pt-4 border-t border-border">
-                  <Link
-                    href={project.liveUrl}
-                    target="_blank"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded hover:bg-accent hover:text-accent-foreground transition-all text-sm font-medium"
-                  >
-                    Live Site
-                    <ExternalLink size={16} />
-                  </Link>
+                  {project.liveUrl !== "#" && (
+                    <Link
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded hover:bg-accent hover:text-accent-foreground transition-all text-sm font-medium"
+                    >
+                      Live Site
+                      <ExternalLink size={16} />
+                    </Link>
+                  )}
                   <Link
                     href={project.githubUrl}
                     target="_blank"
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 border border-border rounded hover:bg-muted transition-colors text-sm font-medium"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center gap-2 px-4 py-2 border border-border rounded hover:bg-muted transition-colors text-sm font-medium ${
+                      project.liveUrl !== "#" ? "flex-1" : "w-full"
+                    }`}
                   >
                     Code
                     <Github size={16} />

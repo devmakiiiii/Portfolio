@@ -8,7 +8,7 @@ export default function Hero() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="space-y-4">
-              <p className="text-sm font-mono text-accent">Welcome to my portfolio</p>
+              <p className="text-sm font-mono text-accent">Hi, I&apos;m Marc 👋</p>
               <h1 className="text-5xl md:text-6xl font-bold text-balance leading-tight">
                 Crafting Digital Experiences
               </h1>

@@ -2,6 +2,15 @@
 
 import nodemailer from "nodemailer"
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
 export async function sendEmail(formData: FormData) {
   const name = formData.get("name") as string
   const email = formData.get("email") as string
@@ -9,6 +18,18 @@ export async function sendEmail(formData: FormData) {
 
   if (!name || !email || !message) {
     throw new Error("All fields are required")
+  }
+
+  const trimmedName = name.trim().slice(0, 100)
+  const trimmedEmail = email.trim()
+  const trimmedMessage = message.trim().slice(0, 5000)
+
+  if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+    throw new Error("All fields are required")
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    throw new Error("Please enter a valid email address")
   }
 
   // Create transporter
@@ -26,13 +47,14 @@ export async function sendEmail(formData: FormData) {
   const mailOptions = {
     from: process.env.SMTP_USER,
     to: "dev.palomares@gmail.com", // Your email
-    subject: `New Contact Form Message from ${name}`,
+    replyTo: trimmedEmail,
+    subject: `New Contact Form Message from ${trimmedName}`,
     html: `
       <h2>New Contact Form Submission</h2>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Name:</strong> ${escapeHtml(trimmedName)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(trimmedEmail)}</p>
       <p><strong>Message:</strong></p>
-      <p>${message.replace(/\n/g, "<br>")}</p>
+      <p>${escapeHtml(trimmedMessage).replace(/\n/g, "<br>")}</p>
     `,
   }
 
