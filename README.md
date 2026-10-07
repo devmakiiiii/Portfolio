@@ -23,13 +23,13 @@ Personal portfolio site of **Marc Angelo N. Palomares**, a Computer Science stud
 ## Getting started
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-> `--legacy-peer-deps` is required because `vaul` (used by the shadcn drawer component) declares peer support only up to React 18, while this project uses React 19.
+> This project uses `pnpm`; if you prefer npm, `npm install` works without extra flags.
 
 ## Environment variables
 
