@@ -38,7 +38,7 @@ export default function Contact() {
       setSubmitted(true)
       setFormData({ name: "", email: "", message: "" })
     } catch (err) {
-      setError("Failed to send message. Please try again.")
+      setError(err instanceof Error ? err.message : "Failed to send message. Please try again.")
       console.error("Email send error:", err)
     } finally {
       setIsSubmitting(false)
@@ -147,6 +147,10 @@ export default function Contact() {
                 I'm always interested in hearing about new projects and opportunities. Whether you have a question or
                 just want to say hi, feel free to get in touch!
               </p>
+              <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
+                <p className="text-sm font-mono text-primary mb-1">Next step</p>
+                <p className="text-sm text-muted-foreground">Reply to this email and I'll send my availability and a quick quote.</p>
+              </div>
             </div>
 
             <div className="space-y-4">
@@ -164,7 +168,7 @@ export default function Contact() {
               </a>
 
               <a
-                href="https://www.linkedin.com/in/devmaki"
+                href="https://www.linkedin.com/in/marcpalomares-dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-accent transition-colors group"
@@ -179,7 +183,7 @@ export default function Contact() {
               </a>
 
               <a
-                href="https://github.com/DevMakiii"
+                href="https://github.com/devmakiiiii"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-accent transition-colors group"
@@ -199,3 +203,4 @@ export default function Contact() {
     </section>
   )
 }
+

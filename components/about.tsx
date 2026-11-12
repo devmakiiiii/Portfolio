@@ -1,3 +1,6 @@
+﻿import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+
 export default function About() {
   return (
     <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-card/50" data-reveal>
@@ -6,18 +9,21 @@ export default function About() {
           <div className="space-y-6">
             <div>
               <p className="text-sm font-mono text-accent mb-2">About Me</p>
-              <h2 className="text-4xl font-bold">Building the Future, One Line at a Time</h2>
+              <h2 className="text-4xl font-bold">Turning ideas into clean, working web products</h2>
             </div>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I'm a passionate Computer Science student at Gordon College with a deep interest in web development and
-              software engineering. My journey in tech started with curiosity and has evolved into a commitment to
-              creating elegant, performant solutions.
+              I'm a Computer Science student at Gordon College specializing in full-stack web development. I build responsive, production-ready applications and business tools - with a focus on clean code, good user experience, and practical results.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I specialize in modern web technologies including Next.js, Nuxt, and PHP, with a focus on building
-              responsive, user-centric applications. I believe in writing clean code, following best practices, and
-              continuously learning new technologies.
+              My work spans custom web apps, dashboards, and civic portals. I'm currently open to freelance and contract projects - if you have something in mind, I'd love to hear about it.
             </p>
+            <Link
+              href="/resume"
+              className="inline-flex items-center gap-2 px-5 py-2.5 border border-border rounded-lg hover:bg-muted transition-colors font-medium text-sm"
+            >
+              View my resume
+              <ArrowRight size={16} />
+            </Link>
           </div>
 
           <div className="grid grid-cols-2 gap-6">
@@ -26,8 +32,8 @@ export default function About() {
               <p className="text-sm text-muted-foreground">Projects Completed</p>
             </div>
             <div className="bg-background border border-border rounded-lg p-6 hover:border-accent transition-colors">
-              <div className="text-3xl font-bold text-accent mb-2">5+</div>
-              <p className="text-sm text-muted-foreground">Technologies Mastered</p>
+              <div className="text-3xl font-bold text-accent mb-2">20+</div>
+              <p className="text-sm text-muted-foreground">Technologies Used</p>
             </div>
             <div className="bg-background border border-border rounded-lg p-6 hover:border-accent transition-colors">
               <div className="text-3xl font-bold text-accent mb-2">100%</div>

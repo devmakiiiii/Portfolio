@@ -199,3 +199,25 @@ html.js [data-reveal].is-visible {
   }
 }
 
+/* Print styles — keep printed pages clean (used by the /resume page) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  /* Flatten theme tokens so dark mode still prints as clean black-on-white */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #000 !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+  }
+}
+

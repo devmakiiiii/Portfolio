@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Github, Linkedin, Mail, ExternalLink } from "lucide-react"
+import { Github, Linkedin, Mail } from "lucide-react"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -41,6 +41,11 @@ export default function Footer() {
                   Contact
                 </Link>
               </li>
+              <li>
+                <Link href="/resume" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  Resume
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -49,42 +54,22 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="https://lingkod-bayan.vercel.app"
+                  href="https://github.com/devmakiiiii/LingkodBayan"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
                 >
-                  LingkodBayan <ExternalLink size={14} />
+                  LingkodBayan <Github size={14} />
                 </a>
               </li>
               <li>
                 <a
-                  href="https://dripfitco.vercel.app/"
+                  href="https://github.com/DevMakiii/Drip-Fit-Co."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
                 >
-                  Drip Fit Co. <ExternalLink size={14} />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://sere-note.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-                >
-                  Serenote <ExternalLink size={14} />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://portfolio-palomares.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-                >
-                  This Portfolio <ExternalLink size={14} />
+                  Drip Fit Co. <Github size={14} />
                 </a>
               </li>
             </ul>
@@ -94,7 +79,7 @@ export default function Footer() {
             <h4 className="font-semibold mb-4">Connect</h4>
             <div className="flex gap-3">
               <a
-                href="https://github.com/DevMakiii"
+                href="https://github.com/devmakiiiii"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-muted hover:bg-accent hover:text-accent-foreground rounded-lg transition-all"
@@ -103,7 +88,7 @@ export default function Footer() {
                 <Github size={18} />
               </a>
               <a
-                href="https://www.linkedin.com/in/devmaki"
+                href="https://www.linkedin.com/in/marcpalomares-dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 bg-muted hover:bg-accent hover:text-accent-foreground rounded-lg transition-all"
@@ -127,7 +112,7 @@ export default function Footer() {
             <p>&copy; {currentYear} Marc Angelo Palomares. All rights reserved.</p>
             <div className="flex gap-6">
               <a
-                href="https://github.com/DevMakiii/Portfolio"
+                href="https://github.com/devmakiiiii/Portfolio"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-foreground transition-colors"

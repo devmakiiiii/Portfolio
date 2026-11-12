@@ -20,37 +20,9 @@ const projects = [
       "An inventory management system with stock in/out transactions, item and category CRUD operations, and visual analytics for inventory health and trends.",
     tags: ["Nuxt.js", "Vue.js", "Prisma", "Tailwind CSS", "PostgreSQL", "TypeScript", "Node.js"],
     image: "/dripfitco.png",
-    liveUrl: "https://dripfitco.vercel.app/",
-    githubUrl: "https://github.com/DevMakiii/Drip-Fit-Co.",
-  },
-  {
-    id: 3,
-    title: "Serenote",
-    description:
-      "A Next.js mood-tracking app where users log daily moods with emojis and notes, view history and calendar visualizations, track streaks, and get AI-powered insights and affirmations — with authentication, profiles, achievements, reminders, and analytics powered by Supabase.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "SupaBase", "PostgreSQL", "AI SDK Google"],
-    image: "/serenote.png",
-    liveUrl: "https://sere-note.vercel.app",
-    githubUrl: "https://github.com/DevMakiii/MoodJournalTracker",
-  },
-  {
-    id: 4,
-    title: "Portfolio",
-    description: "A personal portfolio website for Marc Angelo N. Palomares, a Computer Science student at Gordon College. Built with Next.js and Tailwind CSS, it showcases his web development projects and skills in technologies like React, Vue.js, and TypeScript.",
-    tags: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
-    image: "/portfolio.png",
-    liveUrl: "https://portfolio-palomares.vercel.app/",
-    githubUrl: "https://github.com/DevMakiii/Portfolio",
-  },
-  {
-    id: 5,
-    title: "LinkGuard",
-    description:
-      "LinkGuard is a Nuxt.js web app for checking URL safety using Google's Safe Browsing API, featuring a responsive UI with threat analysis and check history.",
-    tags: ["Nuxt.js", "Vue.js", "Tailwind CSS", "Node.js", "Google APIs", "TypeScript"],
-    image: "/linkguard.png",
     liveUrl: "#",
-    githubUrl: "https://github.com/DevMakiii/LinkGuard",
+    githubUrl: "https://github.com/DevMakiii/Drip-Fit-Co.",
+    status: "active",
   },
   {
     id: 6,
@@ -61,6 +33,7 @@ const projects = [
     image: "/lingkodbayan.png",
     liveUrl: "https://lingkod-bayan.vercel.app",
     githubUrl: "https://github.com/devmakiiiii/LingkodBayan",
+    status: "active",
   },
 ]
 
@@ -104,8 +77,16 @@ export default function Projects() {
                   ))}
                 </div>
 
+                {project.liveUrl === "#" && (
+                  <p className="text-xs text-muted-foreground/70 mt-1">No longer actively maintained</p>
+                )}
+
                 <div className="flex gap-3 pt-4 border-t border-border">
-                  {project.liveUrl !== "#" && (
+                  {project.status === "archived" ? (
+                    <span className="flex-1 inline-flex items-center gap-2 px-4 py-2 bg-muted text-muted-foreground rounded-md text-sm font-medium">
+                      Archived
+                    </span>
+                  ) : project.liveUrl !== "#" ? (
                     <Link
                       href={project.liveUrl}
                       target="_blank"
@@ -115,13 +96,13 @@ export default function Projects() {
                       Live Site
                       <ExternalLink size={16} />
                     </Link>
-                  )}
+                  ) : null}
                   <Link
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`inline-flex items-center justify-center gap-2 px-4 py-2 border border-border rounded hover:bg-muted transition-colors text-sm font-medium ${
-                      project.liveUrl !== "#" ? "flex-1" : "w-full"
+                      project.status === "archived" ? "w-full" : "flex-1"
                     }`}
                   >
                     Code

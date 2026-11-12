@@ -3,6 +3,7 @@ import Hero from "@/components/hero"
 import About from "@/components/about"
 import Projects from "@/components/projects"
 import Skills from "@/components/skills"
+import Services from "@/components/services"
 import Contact from "@/components/contact"
 import Footer from "@/components/footer"
 import ScrollReveal from "@/components/scroll-reveal"
@@ -13,6 +14,7 @@ export default function Home() {
       <ScrollReveal />
       <Navigation />
       <Hero />
+      <Services />
       <About />
       <Projects />
       <Skills />

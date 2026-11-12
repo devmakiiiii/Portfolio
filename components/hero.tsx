@@ -9,12 +9,12 @@ export default function Hero() {
           <div className="space-y-8">
             <div className="space-y-4">
               <p className="text-sm font-mono text-accent">Hi, I&apos;m Marc 👋</p>
-              <h1 className="text-5xl md:text-6xl font-bold text-balance leading-tight">
-                Crafting Digital Experiences
+              <h1 className="text-4xl md:text-6xl font-bold leading-tight text-balance">
+                Custom web applications & business tools that get things done.
               </h1>
               <p className="text-lg text-muted-foreground text-balance leading-relaxed">
-                I'm a Computer Science student at Gordon College passionate about building modern web applications with
-                Next.js, Nuxt, and cutting-edge technologies.
+                I'm a Computer Science student at Gordon College building responsive, production-ready
+                web apps and business portals, focused on clean code, good UX, and practical results.
               </p>
             </div>
 
@@ -36,7 +36,7 @@ export default function Hero() {
 
             <div className="flex gap-4 pt-4">
               <a
-                href="https://github.com/DevMakiii"
+                href="https://github.com/devmakiiiii"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-muted hover:bg-accent hover:text-accent-foreground rounded-lg transition-all"
@@ -45,7 +45,7 @@ export default function Hero() {
                 <Github size={20} />
               </a>
               <a
-                href="https://www.linkedin.com/in/devmaki"
+                href="https://www.linkedin.com/in/marcpalomares-dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 bg-muted hover:bg-accent hover:text-accent-foreground rounded-lg transition-all"

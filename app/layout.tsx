@@ -17,11 +17,13 @@ const personJsonLd = {
   url: siteUrl,
   email: "mailto:dev.palomares@gmail.com",
   jobTitle: "Full-Stack Developer",
+  description:
+    "Full-stack developer building responsive, production-ready web applications and business tools with Next.js, Nuxt, TypeScript, and Tailwind CSS.",
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Gordon College",
   },
-  sameAs: ["https://github.com/DevMakiii", "https://www.linkedin.com/in/devmaki"],
+  sameAs: ["https://github.com/devmakiiiii", "https://www.linkedin.com/in/marcpalomares-dev"],
   knowsAbout: [
     "Next.js",
     "Nuxt",
@@ -42,12 +44,15 @@ export const metadata: Metadata = {
     template: "%s | Marc Angelo N. Palomares",
   },
   description:
-    "Portfolio of Marc Angelo N. Palomares, a Computer Science student at Gordon College building modern web applications with Next.js, Nuxt, TypeScript, and Tailwind CSS.",
+    "Marc Angelo N. Palomares builds responsive, production-ready web apps and business tools with Next.js, Nuxt, TypeScript, and Tailwind CSS.",
   keywords: [
     "Marc Angelo Palomares",
     "portfolio",
     "full-stack developer",
     "web developer",
+    "freelance web developer",
+    "web applications",
+    "business tools",
     "Next.js developer",
     "Nuxt developer",
     "TypeScript developer",
@@ -66,13 +71,13 @@ export const metadata: Metadata = {
     siteName: "Marc Angelo N. Palomares — Portfolio",
     title: "Marc Angelo N. Palomares — Full-Stack Developer",
     description:
-      "Computer Science student at Gordon College building modern web applications with Next.js, Nuxt, and TypeScript.",
+      "Custom web applications and business tools that get things done — responsive, production-ready builds with Next.js, Nuxt, TypeScript, and Tailwind CSS.",
     images: [
       {
         url: "/portfolio.png",
-        width: 1200,
-        height: 630,
-        alt: "Marc Angelo N. Palomares — Portfolio",
+        width: 1654,
+        height: 1297,
+        alt: "Marc Angelo N. Palomares — Full-Stack Developer portfolio preview",
       },
     ],
   },
@@ -80,7 +85,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Marc Angelo N. Palomares — Full-Stack Developer",
     description:
-      "Computer Science student at Gordon College building modern web applications with Next.js, Nuxt, and TypeScript.",
+      "Custom web applications and business tools that get things done — built with Next.js, Nuxt, TypeScript, and Tailwind CSS.",
     images: ["/portfolio.png"],
   },
   robots: {

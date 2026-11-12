@@ -7,8 +7,27 @@ function escapeHtml(value: string) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
+    .replace(/\"/g, "&quot;")
     .replace(/'/g, "&#39;")
+}
+
+const REQUIRED_ENV_VARS = ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"] as const
+type RequiredEnvVar = (typeof REQUIRED_ENV_VARS)[number]
+
+function getRequiredEnvVar(name: RequiredEnvVar): string {
+  const value = process.env[name]
+  if (!value) {
+    // Log the specific problem for the developer (visible in server/Vercel logs),
+    // but never expose configuration details to site visitors.
+    console.error(
+      `Missing required environment variable: ${name}. ` +
+        `Add it to .env.local (see .env.local.example).`,
+    )
+    throw new Error(
+      "The contact form is temporarily unavailable. Please email me directly at dev.palomares@gmail.com.",
+    )
+  }
+  return value
 }
 
 export async function sendEmail(formData: FormData) {
@@ -32,20 +51,26 @@ export async function sendEmail(formData: FormData) {
     throw new Error("Please enter a valid email address")
   }
 
+  // Validate SMTP environment variables before creating the transporter
+  const smtpHost = getRequiredEnvVar("SMTP_HOST")
+  const smtpPort = parseInt(process.env.SMTP_PORT || "587", 10)
+  const smtpUser = getRequiredEnvVar("SMTP_USER")
+  const smtpPass = getRequiredEnvVar("SMTP_PASS")
+
   // Create transporter
   const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT || "587"),
+    host: smtpHost,
+    port: smtpPort,
     secure: false, // true for 465, false for other ports
     auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
+      user: smtpUser,
+      pass: smtpPass,
     },
   })
 
   // Email options
   const mailOptions = {
-    from: process.env.SMTP_USER,
+    from: smtpUser,
     to: "dev.palomares@gmail.com", // Your email
     replyTo: trimmedEmail,
     subject: `New Contact Form Message from ${trimmedName}`,
@@ -62,7 +87,11 @@ export async function sendEmail(formData: FormData) {
     await transporter.sendMail(mailOptions)
     return { success: true }
   } catch (error) {
-    console.error("Email send error:", error)
-    throw new Error("Failed to send email")
+    // Keep full details in server logs; show visitors a safe, actionable message.
+    const errorMessage = error instanceof Error ? error.message : String(error)
+    console.error("Email send error:", errorMessage)
+    throw new Error(
+      "Failed to send your message. Please email me directly at dev.palomares@gmail.com.",
+    )
   }
 }
